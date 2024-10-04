@@ -1,6 +1,6 @@
 # General
-Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables
-Use the above or the template below
+Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables (use this or the template below)
+
 ### TemplateClass (don't change/remove until done just copy this to make CRC Cards)
 | Responsibilities                                                                                           | Collaborators                   |
 |------------------------------------------------------------------------------------------------------------|---------------------------------|
@@ -62,7 +62,6 @@ Use the above or the template below
 | Remove events that violate app policies or no longer meet requirements. | Event, EventManager  |
 | Manage user profiles, including removing profiles if necessary.         | Entrant, ProfileView |
 | Manage uploaded images and remove inappropriate content.                | Event, ProfileView   |
-| Handle any flagged or reported QR code misuse or violations.            | QRCodeScannerView    |
 
 # View Classes
 
@@ -78,7 +77,6 @@ Use the above or the template below
 |-----------------------------------------------------------------------------------------|-----------------------------------|
 | Display detailed information about an event, including description, date, and location. | Event                             |
 | Allow entrants to join or unjoin the waiting list for the event.                        | WaitingList, Entrant              |
-| Show promotional materials, including event posters and QR codes.                       | EventOrganizer, QRCodeScannerView |
 
 ### WaitingListView
 | Responsibilities                                                                                  | Collaborators         |
@@ -98,7 +96,6 @@ Use the above or the template below
 | Responsibilities                                                          | Collaborators         |
 |---------------------------------------------------------------------------|-----------------------|
 | Allow entrants to complete their registration for an event when selected. | EventManager, Entrant |
-| Provide payment options if the event requires a fee.                      | Firebase              |
 | Confirm registration and provide details about event participation.       | Event                 |
 
 ### OrganizerDashboardView
@@ -120,11 +117,10 @@ Use the above or the template below
 |----------------------------------------------------------------------|------------------|
 | Allow entrants to scan promotional QR codes to view event details.   | EventDetailsView |
 | Allow entrants to join waiting lists directly by scanning a QR code. | WaitingList      |
-| Handle errors in QR code scanning and provide appropriate feedback.  | Firebase         |
 
 # Controller Classes
 ### TODO!
-Can be done last after the model and view classes are done.
+Can be done last after the model and view classes are done. Should just have one controller per view class.
 
 # User Interface
 
