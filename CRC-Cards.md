@@ -175,7 +175,7 @@ Can be done last after the model and view classes are done. Should just have one
 ### HomeFragment
 | Responsibilities                                                                               | Collaborators                 |
 |------------------------------------------------------------------------------------------------|-------------------------------|
-| Display a summary of key features, including upcoming events and user notifications.           | EventListView, Firebase       |
+| Display a summary of suggested events, including upcoming events and user notifications.       | EventListView, Firebase       |
 | Provide quick links to event registration and profile management.                              | RegistrationView, ProfileView |
 | Enable access to user-specific actions such as joining waiting lists or viewing event details. | EventDetailsView              |
 
