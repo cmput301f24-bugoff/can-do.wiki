@@ -36,6 +36,13 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Notify entrants about their position in the waiting list, if applicable.    | Entrant, Firebase      |
 | Update waiting list when entrants cancel or event requirements change.      | EventManager, Entrant  |
 
+### WaitingListView
+| Responsibilities                                                                                  | Collaborators         |
+|---------------------------------------------------------------------------------------------------|-----------------------|
+| Display current status of the waiting list, including position for specific events.               | WaitingList, Entrant  |
+| Allow entrants to manage their interest in events, including joining or leaving the waiting list. | WaitingList           |
+| Provide notifications about changes in waiting list status.                                       | WaitingList, Firebase |
+
 ### WaitingListController
 | Responsibilities                                                                                  | Collaborators         |
 |---------------------------------------------------------------------------------------------------|-----------------------|
@@ -43,12 +50,25 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Handle joining or leaving the waiting list for events. | WaitingList           |
 | Manage notifications about changes in waiting list status.                                       | WaitingList, Firebase |
 
+### EventListView
+| Responsibilities                                                                 | Collaborators    |
+|----------------------------------------------------------------------------------|------------------|
+| Display a list of available events for entrants to view and join.                | Event, Entrant   |
+| Allow filtering of events based on location, type, or availability.              | EventManager     |
+| Provide navigation to EventDetailsView for more information on a selected event. | EventDetailsView |
+
 ### EventListController
 | Responsibilities                                                                 | Collaborators    |
 |----------------------------------------------------------------------------------|------------------|
 | Handle logic for displaying a list of available events for entrants to view and join.                | Event, Entrant   |
 | Manage filtering of events based on location, type, or availability.              | EventManager     |
 | Handle navigation to EventDetailsController for more information on a selected event. | EventDetailsController |
+
+### EventDetailsView
+| Responsibilities                                                                        | Collaborators                     |
+|-----------------------------------------------------------------------------------------|-----------------------------------|
+| Display detailed information about an event, including description, date, and location. | Event                             |
+| Allow entrants to join or unjoin the waiting list for the event.                        | WaitingList, Entrant              |
 
 ### EventDetailsController
 | Responsibilities                                                                        | Collaborators                     |
