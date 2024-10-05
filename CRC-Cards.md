@@ -36,6 +36,13 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Notify entrants about their position in the waiting list, if applicable.    | Entrant, Firebase      |
 | Update waiting list when entrants cancel or event requirements change.      | EventManager, Entrant  |
 
+### FirebaseManager
+| Responsibilities                                                              | Collaborators         |
+| ----------------------------------------------------------------------------- | --------------------- |
+| Manage interactions between the application and Firebase, including data storage, retrieval, and updates. | EventManager, Entrant, NotificationManager, Firebase |
+| Handle authentication, user sessions, and secure data access through Firebase. | AuthenticationManager, Entrant, EventOrganizer       |
+| Manage real-time synchronization of event details, waiting lists, and notifications. | Event, WaitingList, NotificationManager, Firebase    |
+
 ### Entrant
 | Responsibilities                                                           | Collaborators          |
 |----------------------------------------------------------------------------|------------------------|
