@@ -92,6 +92,57 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | ------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
 
+# Event Lottery System Application Design
+
+## Core Model
+
+### NotificationManager
+| Responsibilities                                                                        | Collaborators          |
+| --------------------------------------------------------------------------------------- | ---------------------- |
+| Handle sending notifications to entrants, organizers, and administrators.               | Firebase, Entrant, EventManager |
+| Manage notification preferences for entrants (e.g., opting out of notifications).       | Entrant, Firebase      |
+
+### GeolocationVerifier
+| Responsibilities                                                   | Collaborators          |
+| ------------------------------------------------------------------ | ---------------------- |
+| Verify the geolocation of entrants when they join waiting lists.   | Event, WaitingList, Firebase |
+| Ensure entrants meet any location-based requirements for event eligibility. | EventManager      |
+
+### PaymentManager
+| Responsibilities                                                         | Collaborators         |
+| ----------------------------------------------------------------------- | --------------------- |
+| Handle payment processing for paid events.                              | Event, RegistrationView, Firebase |
+| Track payment statuses and link them to registrations.                  | Event, Entrant, Firebase |
+
+### QRCodeManager
+| Responsibilities                                                     | Collaborators          |
+| -------------------------------------------------------------------- | ---------------------- |
+| Handle generation and storage of QR codes for event promotions.      | Event, Firebase, QRCodeScannerView |
+| Store hash data of generated QR codes.                               | Event, Firebase       |
+
+### AuthenticationManager
+| Responsibilities                                                           | Collaborators          |
+| -------------------------------------------------------------------------- | ---------------------- |
+| Handle user authentication and identification, including device-based identification for entrants. | MainActivity, Firebase |
+| Manage login and session handling for entrants, organizers, and administrators. | Firebase             |
+
+### ProfilePictureGenerator
+| Responsibilities                                                                   | Collaborators          |
+| ---------------------------------------------------------------------------------- | ---------------------- |
+| Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
+
+### RoleManager
+| Responsibilities                                                         | Collaborators         |
+| ------------------------------------------------------------------------ | --------------------- |
+| Manage role-based permissions and access control for entrants, organizers, and administrators. | EventManager, EventOrganizer, Administrator, AuthenticationManager |
+| Ensure only authorized actions are performed by users depending on their roles.   | EventManager, Firebase |
+
+### DeviceIdentifier
+| Responsibilities                                                           | Collaborators          |
+| -------------------------------------------------------------------------- | ---------------------- |
+| Manage the identification of entrants through their devices to support "username-less" login functionality. | Entrant, AuthenticationManager, Firebase |
+| Generate unique device identifiers for entrants.                          | Entrant, Firebase      |
+
 # View Classes
 
 ### EventListView
