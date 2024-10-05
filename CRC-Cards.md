@@ -172,14 +172,26 @@ Can be done last after the model and view classes are done. Should just have one
 | Provide navigation options to various sections, including event lists and user profiles. | HomeActivity           |
 | Handle authentication and user identification for session management.                    | Firebase               |
 
-### HomeActivity
+### HomeFragment
 | Responsibilities                                                                               | Collaborators                 |
 |------------------------------------------------------------------------------------------------|-------------------------------|
 | Display a summary of key features, including upcoming events and user notifications.           | EventListView, Firebase       |
 | Provide quick links to event registration and profile management.                              | RegistrationView, ProfileView |
 | Enable access to user-specific actions such as joining waiting lists or viewing event details. | EventDetailsView              |
 
-### DashboardActivity
+### ProfileFragment
+| Responsibilities                                                              | Collaborators         |
+| ----------------------------------------------------------------------------- | --------------------- |
+| Display entrant profile information, including name, contact details, and profile picture. | Entrant, Firebase     |
+| Allow entrants to update personal details and manage profile picture.         | ProfilePictureGenerator, Entrant, Firebase |
+| Provide options to manage notification preferences and opt-in/out options.    | NotificationManager, Entrant, Firebase     |
+
+### AllEventsFragment
+| Responsibilities                                                                               | Collaborators                 |
+|------------------------------------------------------------------------------------------------|-------------------------------|
+| Displays all events, provide filtering and sorting options.                                    | EventListView, Firebase       |
+
+### DashboardFragment
 | Responsibilities                                                                                     | Collaborators                              |
 |------------------------------------------------------------------------------------------------------|--------------------------------------------|
 | Provide a consolidated view of actions and options available to users, depending on their role.      | OrganizerDashboardView, AdminDashboardView |
