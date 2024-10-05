@@ -63,6 +63,35 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Manage user profiles, including removing profiles if necessary.         | Entrant, ProfileView |
 | Manage uploaded images and remove inappropriate content.                | Event, ProfileView   |
 
+### NotificationManager
+| Responsibilities                                                                        | Collaborators                   |
+| --------------------------------------------------------------------------------------- | ------------------------------- |
+| Handle sending notifications to entrants, organizers, and administrators.               | Firebase, Entrant, EventManager |
+| Manage notification preferences for entrants.                                           | Entrant, Firebase               |
+
+### GeolocationVerifier
+| Responsibilities                                                            | Collaborators                |
+| --------------------------------------------------------------------------- | ---------------------------- |
+| Verify the geolocation of entrants when they join waiting lists.            | Event, WaitingList, Firebase |
+| Ensure entrants meet any location-based requirements for event eligibility. | EventManager                 |
+
+### QRCodeManager
+| Responsibilities                                                     | Collaborators                      |
+| -------------------------------------------------------------------- | ---------------------------------- |
+| Handle generation and storage of QR codes for event promotions.      | Event, Firebase, QRCodeScannerView |
+| Store hash data of generated QR codes.                               | Event, Firebase                    |
+
+### AuthenticationManager
+| Responsibilities                                                                                   | Collaborators          |
+| -------------------------------------------------------------------------------------------------- | ---------------------- |
+| Handle user authentication and identification, including device-based identification for entrants. | MainActivity, Firebase |
+| Manage login and session handling for entrants, organizers, and administrators.                    | Firebase               |
+
+### ProfilePictureGenerator
+| Responsibilities                                                                                       | Collaborators          |
+| ------------------------------------------------------------------------------------------------------ | ---------------------- |
+| Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
+
 # View Classes
 
 ### EventListView
