@@ -8,7 +8,7 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Responsibilities                                                                                           | Collaborators                   |
 | Responsibilities                                                                                           | Collaborators                   |
 
-# Core Model
+# Event Management
 
 ### Event
 | Responsibilities                                                                                  | Collaborators                |
@@ -36,137 +36,12 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Notify entrants about their position in the waiting list, if applicable.    | Entrant, Firebase      |
 | Update waiting list when entrants cancel or event requirements change.      | EventManager, Entrant  |
 
-### FirebaseManager
-| Responsibilities                                                              | Collaborators         |
-| ----------------------------------------------------------------------------- | --------------------- |
-| Manage interactions between the application and Firebase, including data storage, retrieval, and updates. | EventManager, Entrant, NotificationManager, Firebase |
-| Handle authentication, user sessions, and secure data access through Firebase. | AuthenticationManager, Entrant, EventOrganizer       |
-| Manage real-time synchronization of event details, waiting lists, and notifications. | Event, WaitingList, NotificationManager, Firebase    |
-
-### Entrant
-| Responsibilities                                                           | Collaborators          |
-|----------------------------------------------------------------------------|------------------------|
-| Provide personal information such as name, email, and contact details.     | Firebase               |
-| Join and unjoin event waiting lists.                                       | WaitingList, Event     |
-| Accept or decline invitations to register for an event.                    | EventManager           |
-| Receive notifications regarding lottery outcomes or event updates.         | EventManager, Firebase |
-| Update profile information, including uploading/removing profile pictures. | ProfileView, Firebase  |
-
-### EventOrganizer
-| Responsibilities                                                                       | Collaborators               |
-|----------------------------------------------------------------------------------------|-----------------------------|
-| Create and post event details, including date, location, capacity, and waiting period. | Admin, Firebase             |
-| Monitor sign-ups and manage the waiting list.                                          | Entrants, Firebase          |
-| Draw participants from the waiting list once the sign-up period is over.               | Entrants, Admin, Firebase   |
-| Handle event changes like cancellations or rescheduling.                               | Entrants, Admin             |
-| Upload event poster images.                                                            | Firebase                    |
-| Cancel sign-ups if necessary, triggering the system to pick another participant.       | Entrants, Firebase          |
-| Set event visibility options and promotional efforts, including QR code generation.    | QRCodeScannerView, Firebase |
-
-### Administrator 
-| Responsibilities                                                        | Collaborators        |
-|-------------------------------------------------------------------------|----------------------|
-| Remove events that violate app policies or no longer meet requirements. | Event, EventManager  |
-| Manage user profiles, including removing profiles if necessary.         | Entrant, ProfileView |
-| Manage uploaded images and remove inappropriate content.                | Event, ProfileView   |
-
-### RoleManager
-| Responsibilities                                                         | Collaborators         |
-| ------------------------------------------------------------------------ | --------------------- |
-| Manage role-based permissions and access control for entrants, organizers, and administrators. | EventManager, EventOrganizer, Administrator, AuthenticationManager |
-| Ensure only authorized actions are performed by users depending on their roles.   | EventManager, Firebase |
-
-### NotificationManager
-| Responsibilities                                                                        | Collaborators                   |
-| --------------------------------------------------------------------------------------- | ------------------------------- |
-| Handle sending notifications to entrants, organizers, and administrators.               | Firebase, Entrant, EventManager |
-| Manage notification preferences for entrants.                                           | Entrant, Firebase               |
-
-### GeolocationVerifier
-| Responsibilities                                                            | Collaborators                |
-| --------------------------------------------------------------------------- | ---------------------------- |
-| Verify the geolocation of entrants when they join waiting lists.            | Event, WaitingList, Firebase |
-| Ensure entrants meet any location-based requirements for event eligibility. | EventManager                 |
-
-### QRCodeManager
-| Responsibilities                                                     | Collaborators                      |
-| -------------------------------------------------------------------- | ---------------------------------- |
-| Handle generation and storage of QR codes for event promotions.      | Event, Firebase, QRCodeScannerView |
-| Store hash data of generated QR codes.                               | Event, Firebase                    |
-
-### DeviceIdentifier
-| Responsibilities                                                           | Collaborators          |
-| -------------------------------------------------------------------------- | ---------------------- |
-| Manage the identification of entrants through their devices to support "username-less" login functionality. | Entrant, AuthenticationManager, Firebase |
-| Generate unique device identifiers for entrants.                          | Entrant, Firebase      |
-
-### AuthenticationManager
-| Responsibilities                                                                                   | Collaborators          |
-| -------------------------------------------------------------------------------------------------- | ---------------------- |
-| Handle user authentication and identification, including device-based identification for entrants. | MainActivity, Firebase |
-| Manage login and session handling for entrants, organizers, and administrators.                    | Firebase               |
-
-### ProfilePictureGenerator
-| Responsibilities                                                                                       | Collaborators          |
-| ------------------------------------------------------------------------------------------------------ | ---------------------- |
-| Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
-
-# View Classes
-
-### EventListView
-| Responsibilities                                                                 | Collaborators    |
-|----------------------------------------------------------------------------------|------------------|
-| Display a list of available events for entrants to view and join.                | Event, Entrant   |
-| Allow filtering of events based on location, type, or availability.              | EventManager     |
-| Provide navigation to EventDetailsView for more information on a selected event. | EventDetailsView |
-
-### EventDetailsView
-| Responsibilities                                                                        | Collaborators                     |
-|-----------------------------------------------------------------------------------------|-----------------------------------|
-| Display detailed information about an event, including description, date, and location. | Event                             |
-| Allow entrants to join or unjoin the waiting list for the event.                        | WaitingList, Entrant              |
-
-### WaitingListView
+### WaitingListController
 | Responsibilities                                                                                  | Collaborators         |
 |---------------------------------------------------------------------------------------------------|-----------------------|
-| Display current status of the waiting list, including position for specific events.               | WaitingList, Entrant  |
-| Allow entrants to manage their interest in events, including joining or leaving the waiting list. | WaitingList           |
-| Provide notifications about changes in waiting list status.                                       | WaitingList, Firebase |
-
-### ProfileView
-| Responsibilities                                                                     | Collaborators     |
-|--------------------------------------------------------------------------------------|-------------------|
-| Display entrant profile information, including personal details and profile picture. | Entrant, Firebase |
-| Allow entrants to update their personal information and preferences.                 | Entrant           |
-| Allow uploading or removing of profile pictures.                                     | Entrant, Firebase |
-
-### RegistrationView
-| Responsibilities                                                          | Collaborators         |
-|---------------------------------------------------------------------------|-----------------------|
-| Allow entrants to complete their registration for an event when selected. | EventManager, Entrant |
-| Confirm registration and provide details about event participation.       | Event                 |
-
-### OrganizerDashboardView
-| Responsibilities                                                                | Collaborators       |
-|---------------------------------------------------------------------------------|---------------------|
-| Provide an overview of events created by the organizer.                         | Event, EventManager |
-| Show waiting list details and selected participants for each event.             | WaitingList         |
-| Allow organizers to manage event settings, including cancellations and updates. | Event, Firebase     |
-
-### AdminDashboardView
-| Responsibilities                                                             | Collaborators            |
-|------------------------------------------------------------------------------|--------------------------|
-| Provide administrators with an overview of all events, profiles, and images. | Event, Entrant, Firebase |
-| Allow administrators to remove inappropriate events, profiles, or images.    | Event, Entrant           |
-| Handle flagged content and policy violations across the platform.            | Event, QRCodeScannerView |
-
-### QRCodeScannerView
-| Responsibilities                                                     | Collaborators    |
-|----------------------------------------------------------------------|------------------|
-| Allow entrants to scan promotional QR codes to view event details.   | EventDetailsView |
-| Allow entrants to join waiting lists directly by scanning a QR code. | WaitingList      |
-
-# Controller Classes
+| Manage logic for displaying the current status of the waiting list, including position for specific events.               | WaitingList, Entrant  |
+| Handle joining or leaving the waiting list for events. | WaitingList           |
+| Manage notifications about changes in waiting list status.                                       | WaitingList, Firebase |
 
 ### EventListController
 | Responsibilities                                                                 | Collaborators    |
@@ -181,12 +56,28 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Handle logic for displaying detailed information about an event, including description, date, and location. | Event                             |
 | Manage joining or unjoining the waiting list for the event.                        | WaitingList, Entrant              |
 
-### WaitingListController
-| Responsibilities                                                                                  | Collaborators         |
-|---------------------------------------------------------------------------------------------------|-----------------------|
-| Manage logic for displaying the current status of the waiting list, including position for specific events.               | WaitingList, Entrant  |
-| Handle joining or leaving the waiting list for events. | WaitingList           |
-| Manage notifications about changes in waiting list status.                                       | WaitingList, Firebase |
+### AllEventsFragment
+| Responsibilities                                                                               | Collaborators                 |
+|------------------------------------------------------------------------------------------------|-------------------------------|
+| Displays all events, provide filtering and sorting options.                                    | EventListView, Firebase       |
+
+# User and Profile Management
+
+### Entrant
+| Responsibilities                                                           | Collaborators          |
+|----------------------------------------------------------------------------|------------------------|
+| Provide personal information such as name, email, and contact details.     | Firebase               |
+| Join and unjoin event waiting lists.                                       | WaitingList, Event     |
+| Accept or decline invitations to register for an event.                    | EventManager           |
+| Receive notifications regarding lottery outcomes or event updates.         | EventManager, Firebase |
+| Update profile information, including uploading/removing profile pictures. | ProfileView, Firebase  |
+
+### ProfileView
+| Responsibilities                                                                     | Collaborators     |
+|--------------------------------------------------------------------------------------|-------------------|
+| Display entrant profile information, including personal details and profile picture. | Entrant, Firebase |
+| Allow entrants to update their personal information and preferences.                 | Entrant           |
+| Allow uploading or removing of profile pictures.                                     | Entrant, Firebase |
 
 ### ProfileController
 | Responsibilities                                                                     | Collaborators     |
@@ -195,11 +86,61 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Manage updating of personal information and preferences.                 | Entrant           |
 | Handle uploading or removing of profile pictures.                                     | Entrant, Firebase |
 
+### RegistrationView
+| Responsibilities                                                          | Collaborators         |
+|---------------------------------------------------------------------------|-----------------------|
+| Allow entrants to complete their registration for an event when selected. | EventManager, Entrant |
+| Confirm registration and provide details about event participation.       | Event                 |
+
 ### RegistrationController
 | Responsibilities                                                          | Collaborators         |
 |---------------------------------------------------------------------------|-----------------------|
 | Manage registration process for an event when an entrant is selected. | EventManager, Entrant |
 | Confirm registration and provide details about event participation.       | Event                 |
+
+### ProfileFragment
+| Responsibilities                                                              | Collaborators         |
+| ----------------------------------------------------------------------------- | --------------------- |
+| Display entrant profile information, including name, contact details, and profile picture. | Entrant, Firebase     |
+| Allow entrants to update personal details and manage profile picture.         | ProfilePictureGenerator, Entrant, Firebase |
+| Provide options to manage notification preferences and opt-in/out options.    | NotificationManager, Entrant, Firebase     |
+
+### DeviceIdentifier
+| Responsibilities                                                           | Collaborators          |
+| -------------------------------------------------------------------------- | ---------------------- |
+| Manage the identification of entrants through their devices to support "username-less" login functionality. | Entrant, AuthenticationManager, Firebase |
+| Generate unique device identifiers for entrants.                          | Entrant, Firebase      |
+
+### ProfilePictureGenerator
+| Responsibilities                                                                                       | Collaborators          |
+| ------------------------------------------------------------------------------------------------------ | ---------------------- |
+| Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
+
+### AuthenticationManager
+| Responsibilities                                                                                   | Collaborators          |
+| -------------------------------------------------------------------------------------------------- | ---------------------- |
+| Handle user authentication and identification, including device-based identification for entrants. | MainActivity, Firebase |
+| Manage login and session handling for entrants, organizers, and administrators.                    | Firebase               |
+
+# Organizer and Administrator
+
+### EventOrganizer
+| Responsibilities                                                                       | Collaborators               |
+|----------------------------------------------------------------------------------------|-----------------------------|
+| Create and post event details, including date, location, capacity, and waiting period. | Admin, Firebase             |
+| Monitor sign-ups and manage the waiting list.                                          | Entrants, Firebase          |
+| Draw participants from the waiting list once the sign-up period is over.               | Entrants, Admin, Firebase   |
+| Handle event changes like cancellations or rescheduling.                               | Entrants, Admin             |
+| Upload event poster images.                                                            | Firebase                    |
+| Cancel sign-ups if necessary, triggering the system to pick another participant.       | Entrants, Firebase          |
+| Set event visibility options and promotional efforts, including QR code generation.    | QRCodeScannerView, Firebase |
+
+### OrganizerDashboardView
+| Responsibilities                                                                | Collaborators       |
+|---------------------------------------------------------------------------------|---------------------|
+| Provide an overview of events created by the organizer.                         | Event, EventManager |
+| Show waiting list details and selected participants for each event.             | WaitingList         |
+| Allow organizers to manage event settings, including cancellations and updates. | Event, Firebase     |
 
 ### OrganizerDashboardController
 | Responsibilities                                                                | Collaborators       |
@@ -208,6 +149,20 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Display waiting list details and selected participants for each event.             | WaitingList         |
 | Manage event settings, including cancellations and updates. | Event, Firebase     |
 
+### Administrator
+| Responsibilities                                                        | Collaborators        |
+|-------------------------------------------------------------------------|----------------------|
+| Remove events that violate app policies or no longer meet requirements. | Event, EventManager  |
+| Manage user profiles, including removing profiles if necessary.         | Entrant, ProfileView |
+| Manage uploaded images and remove inappropriate content.                | Event, ProfileView   |
+
+### AdminDashboardView
+| Responsibilities                                                             | Collaborators            |
+|------------------------------------------------------------------------------|--------------------------|
+| Provide administrators with an overview of all events, profiles, and images. | Event, Entrant, Firebase |
+| Allow administrators to remove inappropriate events, profiles, or images.    | Event, Entrant           |
+| Handle flagged content and policy violations across the platform.            | Event, QRCodeScannerView |
+
 ### AdminDashboardController
 | Responsibilities                                                             | Collaborators            |
 |------------------------------------------------------------------------------|--------------------------|
@@ -215,13 +170,46 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Handle removal of inappropriate events, profiles, or images.    | Event, Entrant           |
 | Manage flagged content and policy violations across the platform.            | Event, QRCodeScannerController |
 
+### DashboardFragment
+| Responsibilities                                                                                     | Collaborators                              |
+|------------------------------------------------------------------------------------------------------|--------------------------------------------|
+| Provide a consolidated view of actions and options available to users, depending on their role.      | OrganizerDashboardView, AdminDashboardView |
+| Display personalized content for organizers, administrators, or entrants based on login credentials. | Firebase                                   |
+| Allow switching between different dashboard views based on user roles.                               | OrganizerDashboardView, AdminDashboardView |
+
+# Notification and Interaction
+
+### NotificationManager
+| Responsibilities                                                                        | Collaborators                   |
+| --------------------------------------------------------------------------------------- | ------------------------------- |
+| Handle sending notifications to entrants, organizers, and administrators.               | Firebase, Entrant, EventManager |
+| Manage notification preferences for entrants.                                           | Entrant, Firebase               |
+
+### QRCodeManager
+| Responsibilities                                                     | Collaborators                      |
+| -------------------------------------------------------------------- | ---------------------------------- |
+| Handle generation and storage of QR codes for event promotions.      | Event, Firebase, QRCodeScannerView |
+| Store hash data of generated QR codes.                               | Event, Firebase                    |
+
+### QRCodeScannerView
+| Responsibilities                                                     | Collaborators    |
+|----------------------------------------------------------------------|------------------|
+| Allow entrants to scan promotional QR codes to view event details.   | EventDetailsView |
+| Allow entrants to join waiting lists directly by scanning a QR code. | WaitingList      |
+
 ### QRCodeScannerController
 | Responsibilities                                                     | Collaborators    |
 |----------------------------------------------------------------------|------------------|
 | Handle scanning of promotional QR codes to view event details.   | EventDetailsController |
 | Manage joining waiting lists directly by scanning a QR code. | WaitingList      |
 
-# User Interface
+### GeolocationVerifier
+| Responsibilities                                                            | Collaborators                |
+| --------------------------------------------------------------------------- | ---------------------------- |
+| Verify the geolocation of entrants when they join waiting lists.            | Event, WaitingList, Firebase |
+| Ensure entrants meet any location-based requirements for event eligibility. | EventManager                 |
+
+# System Management
 
 ### MainActivity
 | Responsibilities                                                                         | Collaborators          |
@@ -237,21 +225,15 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Provide quick links to event registration and profile management.                              | RegistrationView, ProfileView |
 | Enable access to user-specific actions such as joining waiting lists or viewing event details. | EventDetailsView              |
 
-### ProfileFragment
+### RoleManager
+| Responsibilities                                                         | Collaborators         |
+| ------------------------------------------------------------------------ | --------------------- |
+| Manage role-based permissions and access control for entrants, organizers, and administrators. | EventManager, EventOrganizer, Administrator, AuthenticationManager |
+| Ensure only authorized actions are performed by users depending on their roles.   | EventManager, Firebase |
+
+### FirebaseManager
 | Responsibilities                                                              | Collaborators         |
 | ----------------------------------------------------------------------------- | --------------------- |
-| Display entrant profile information, including name, contact details, and profile picture. | Entrant, Firebase     |
-| Allow entrants to update personal details and manage profile picture.         | ProfilePictureGenerator, Entrant, Firebase |
-| Provide options to manage notification preferences and opt-in/out options.    | NotificationManager, Entrant, Firebase     |
-
-### AllEventsFragment
-| Responsibilities                                                                               | Collaborators                 |
-|------------------------------------------------------------------------------------------------|-------------------------------|
-| Displays all events, provide filtering and sorting options.                                    | EventListView, Firebase       |
-
-### DashboardFragment
-| Responsibilities                                                                                     | Collaborators                              |
-|------------------------------------------------------------------------------------------------------|--------------------------------------------|
-| Provide a consolidated view of actions and options available to users, depending on their role.      | OrganizerDashboardView, AdminDashboardView |
-| Display personalized content for organizers, administrators, or entrants based on login credentials. | Firebase                                   |
-| Allow switching between different dashboard views based on user roles.                               | OrganizerDashboardView, AdminDashboardView |
+| Manage interactions between the application and Firebase, including data storage, retrieval, and updates. | EventManager, Entrant, NotificationManager, Firebase |
+| Handle authentication, user sessions, and secure data access through Firebase. | AuthenticationManager, Entrant, EventOrganizer       |
+| Manage real-time synchronization of event details, waiting lists, and notifications. | Event, WaitingList, NotificationManager, Firebase    |
