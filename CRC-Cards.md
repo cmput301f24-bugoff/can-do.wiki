@@ -167,8 +167,59 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Allow entrants to join waiting lists directly by scanning a QR code. | WaitingList      |
 
 # Controller Classes
-### TODO!
-Can be done last after the model and view classes are done. Should just have one controller per view class.
+
+### EventListController
+| Responsibilities                                                                 | Collaborators    |
+|----------------------------------------------------------------------------------|------------------|
+| Handle logic for displaying a list of available events for entrants to view and join.                | Event, Entrant   |
+| Manage filtering of events based on location, type, or availability.              | EventManager     |
+| Handle navigation to EventDetailsController for more information on a selected event. | EventDetailsController |
+
+### EventDetailsController
+| Responsibilities                                                                        | Collaborators                     |
+|-----------------------------------------------------------------------------------------|-----------------------------------|
+| Handle logic for displaying detailed information about an event, including description, date, and location. | Event                             |
+| Manage joining or unjoining the waiting list for the event.                        | WaitingList, Entrant              |
+
+### WaitingListController
+| Responsibilities                                                                                  | Collaborators         |
+|---------------------------------------------------------------------------------------------------|-----------------------|
+| Manage logic for displaying the current status of the waiting list, including position for specific events.               | WaitingList, Entrant  |
+| Handle joining or leaving the waiting list for events. | WaitingList           |
+| Manage notifications about changes in waiting list status.                                       | WaitingList, Firebase |
+
+### ProfileController
+| Responsibilities                                                                     | Collaborators     |
+|--------------------------------------------------------------------------------------|-------------------|
+| Handle logic for displaying entrant profile information, including personal details and profile picture. | Entrant, Firebase |
+| Manage updating of personal information and preferences.                 | Entrant           |
+| Handle uploading or removing of profile pictures.                                     | Entrant, Firebase |
+
+### RegistrationController
+| Responsibilities                                                          | Collaborators         |
+|---------------------------------------------------------------------------|-----------------------|
+| Manage registration process for an event when an entrant is selected. | EventManager, Entrant |
+| Confirm registration and provide details about event participation.       | Event                 |
+
+### OrganizerDashboardController
+| Responsibilities                                                                | Collaborators       |
+|---------------------------------------------------------------------------------|---------------------|
+| Handle logic for providing an overview of events created by the organizer.                         | Event, EventManager |
+| Display waiting list details and selected participants for each event.             | WaitingList         |
+| Manage event settings, including cancellations and updates. | Event, Firebase     |
+
+### AdminDashboardController
+| Responsibilities                                                             | Collaborators            |
+|------------------------------------------------------------------------------|--------------------------|
+| Provide logic for administrators to get an overview of all events, profiles, and images. | Event, Entrant, Firebase |
+| Handle removal of inappropriate events, profiles, or images.    | Event, Entrant           |
+| Manage flagged content and policy violations across the platform.            | Event, QRCodeScannerController |
+
+### QRCodeScannerController
+| Responsibilities                                                     | Collaborators    |
+|----------------------------------------------------------------------|------------------|
+| Handle scanning of promotional QR codes to view event details.   | EventDetailsController |
+| Manage joining waiting lists directly by scanning a QR code. | WaitingList      |
 
 # User Interface
 
