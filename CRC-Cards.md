@@ -92,10 +92,6 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | ------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
 
-# Event Lottery System Application Design
-
-## Core Model
-
 ### NotificationManager
 | Responsibilities                                                                        | Collaborators          |
 | --------------------------------------------------------------------------------------- | ---------------------- |
