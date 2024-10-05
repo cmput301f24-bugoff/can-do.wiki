@@ -63,6 +63,12 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Manage user profiles, including removing profiles if necessary.         | Entrant, ProfileView |
 | Manage uploaded images and remove inappropriate content.                | Event, ProfileView   |
 
+### RoleManager
+| Responsibilities                                                         | Collaborators         |
+| ------------------------------------------------------------------------ | --------------------- |
+| Manage role-based permissions and access control for entrants, organizers, and administrators. | EventManager, EventOrganizer, Administrator, AuthenticationManager |
+| Ensure only authorized actions are performed by users depending on their roles.   | EventManager, Firebase |
+
 ### NotificationManager
 | Responsibilities                                                                        | Collaborators                   |
 | --------------------------------------------------------------------------------------- | ------------------------------- |
@@ -81,6 +87,12 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Handle generation and storage of QR codes for event promotions.      | Event, Firebase, QRCodeScannerView |
 | Store hash data of generated QR codes.                               | Event, Firebase                    |
 
+### DeviceIdentifier
+| Responsibilities                                                           | Collaborators          |
+| -------------------------------------------------------------------------- | ---------------------- |
+| Manage the identification of entrants through their devices to support "username-less" login functionality. | Entrant, AuthenticationManager, Firebase |
+| Generate unique device identifiers for entrants.                          | Entrant, Firebase      |
+
 ### AuthenticationManager
 | Responsibilities                                                                                   | Collaborators          |
 | -------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -91,18 +103,6 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Responsibilities                                                                                       | Collaborators          |
 | ------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
-
-### RoleManager
-| Responsibilities                                                         | Collaborators         |
-| ------------------------------------------------------------------------ | --------------------- |
-| Manage role-based permissions and access control for entrants, organizers, and administrators. | EventManager, EventOrganizer, Administrator, AuthenticationManager |
-| Ensure only authorized actions are performed by users depending on their roles.   | EventManager, Firebase |
-
-### DeviceIdentifier
-| Responsibilities                                                           | Collaborators          |
-| -------------------------------------------------------------------------- | ---------------------- |
-| Manage the identification of entrants through their devices to support "username-less" login functionality. | Entrant, AuthenticationManager, Firebase |
-| Generate unique device identifiers for entrants.                          | Entrant, Firebase      |
 
 # View Classes
 
