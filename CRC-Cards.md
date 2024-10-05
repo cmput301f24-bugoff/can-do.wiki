@@ -76,6 +76,20 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Handle logic for displaying detailed information about an event, including description, date, and location. | Event                             |
 | Manage joining or unjoining the waiting list for the event.                        | WaitingList, Entrant              |
 
+### JoinedEventsView
+| Responsibilities                                                                                  | Collaborators         |
+|---------------------------------------------------------------------------------------------------|-----------------------|
+| Display a list of events that the entrant has joined.                                             | Entrant, Event        |
+| Allow entrants to manage their participation in joined events, including cancellations.           | EventManager, Entrant |
+| Provide detailed information on each joined event.                                                | EventDetailsView      |
+
+### JoinedEventsController
+| Responsibilities                                                                | Collaborators         |
+|---------------------------------------------------------------------------------|-----------------------|
+| Handle logic for displaying the list of events an entrant has joined.            | Entrant, Event        |
+| Manage the cancellation of participation in joined events.                       | EventManager, Entrant |
+| Coordinate with JoinedEventsView to update the displayed information.            | JoinedEventsView      |
+
 ### AllEventsFragment
 | Responsibilities                                                                               | Collaborators                 |
 |------------------------------------------------------------------------------------------------|-------------------------------|
