@@ -61,6 +61,13 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 |------------------------------------------------------------------------------------------------|-------------------------------|
 | Displays all events, provide filtering and sorting options.                                    | EventListView, Firebase       |
 
+### HomeFragment
+| Responsibilities                                                                               | Collaborators                 |
+|------------------------------------------------------------------------------------------------|-------------------------------|
+| Display a summary of suggested events, including upcoming events and user notifications.       | EventListView, Firebase       |
+| Provide quick links to event registration and profile management.                              | RegistrationView, ProfileView |
+| Enable access to user-specific actions such as joining waiting lists or viewing event details. | EventDetailsView              |
+
 # User and Profile Management
 
 ### Entrant
@@ -217,13 +224,6 @@ Easy way to create neat tables: https://www.tablesgenerator.com/markdown_tables 
 | Serve as the entry point for the application.                                            | HomeActivity, Firebase |
 | Provide navigation options to various sections, including event lists and user profiles. | HomeActivity           |
 | Handle authentication and user identification for session management.                    | Firebase               |
-
-### HomeFragment
-| Responsibilities                                                                               | Collaborators                 |
-|------------------------------------------------------------------------------------------------|-------------------------------|
-| Display a summary of suggested events, including upcoming events and user notifications.       | EventListView, Firebase       |
-| Provide quick links to event registration and profile management.                              | RegistrationView, ProfileView |
-| Enable access to user-specific actions such as joining waiting lists or viewing event details. | EventDetailsView              |
 
 ### RoleManager
 | Responsibilities                                                         | Collaborators         |
