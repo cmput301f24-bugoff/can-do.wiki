@@ -211,10 +211,25 @@
 # Notification and Interaction
 
 ### NotificationManager
-| Responsibilities                                                                        | Collaborators                   |
-| --------------------------------------------------------------------------------------- | ------------------------------- |
-| Handle sending notifications to entrants, organizers, and administrators.               | Firebase, Entrant, EventManager |
-| Manage notification preferences for entrants.                                           | Entrant, Firebase               |
+| Responsibilities                                                                                  | Collaborators          |
+|---------------------------------------------------------------------------------------------------|------------------------|
+| Manage the creation, storage, and retrieval of notifications for entrants.                        | Firebase, Entrant      |
+| Send notifications to entrants based on events or system updates.                                 | EventManager, Firebase |
+| Handle notification preferences for entrants, including enabling or disabling specific types.     | Entrant, NotificationsView |
+
+### NotificationsView
+| Responsibilities                                                                                   | Collaborators          |
+|----------------------------------------------------------------------------------------------------|------------------------|
+| Display a list of notifications for the entrant.                                                   | NotificationManager    |
+| Allow individual notifications to be clicked and expanded into a pop-up style message.             | NotificationController |
+| Provide interactive buttons on the expanded notification for further actions (e.g., dismiss, respond). | NotificationController |
+
+### NotificationController
+| Responsibilities                                                                | Collaborators          |
+|---------------------------------------------------------------------------------|------------------------|
+| Handle logic for displaying and managing individual notifications.               | NotificationManager    |
+| Manage interactions with notifications, including expanding, dismissing, and responding. | NotificationsView   |
+| Coordinate with NotificationsView to update the displayed list of notifications. | NotificationsView      |
 
 ### QRCodeManager
 | Responsibilities                                                     | Collaborators                      |
