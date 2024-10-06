@@ -147,6 +147,20 @@
 | ------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Generate deterministic profile pictures based on the entrant's profile name if no picture is uploaded. | Entrant, ProfileView   |
 
+### SignUpLoginView
+| Responsibilities                                                                                   | Collaborators               |
+|----------------------------------------------------------------------------------------------------|-----------------------------|
+| Display options for signing up or logging in to the application.                                   | AuthenticationManager       |
+| Provide an option for device ID logon to facilitate "username-less" authentication.                | DeviceIdentifierController  |
+| Allow users to enter their credentials for account-based logon.                                    | AuthenticationController    |
+
+### AuthenticationController
+| Responsibilities                                                                                   | Collaborators               |
+|----------------------------------------------------------------------------------------------------|-----------------------------|
+| Handle user input for logging in or signing up with an account.                                    | Firebase, AuthenticationManager |
+| Validate credentials and initiate the user session.                                                | AuthenticationManager       |
+| Provide error handling and feedback for incorrect login attempts.                                  | SignUpLoginView             |
+
 ### AuthenticationManager
 | Responsibilities                                                                                   | Collaborators          |
 | -------------------------------------------------------------------------------------------------- | ---------------------- |
