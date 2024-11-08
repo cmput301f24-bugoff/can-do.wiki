@@ -1,5 +1,7 @@
 # Storyboard Screen Descriptions
-![UI Mockup (1)](https://github.com/user-attachments/assets/2bd22d93-834c-4bc5-9724-62b110f4e315)
+
+<img width="4064" alt="intro" src="https://github.com/user-attachments/assets/d2ce56b3-3c6e-46bd-b53d-7b2ceca61bb6">
 
 # Storyboard Use Case Flow
-![UI Mockup](https://github.com/user-attachments/assets/9df295b8-bd99-4e65-a505-85fb30a7e5b7)
+
+<img width="7074" alt="plan" src="https://github.com/user-attachments/assets/6a11eae3-1dbf-447d-8362-a13684245788">
