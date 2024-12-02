@@ -1,7 +1,7 @@
 # Storyboard Screen Descriptions
 
-![Frame 1 (1)](https://github.com/user-attachments/assets/1b1a8b5a-a593-46da-93d0-307fe17c6e55)
+![Frame 1 (2)](https://github.com/user-attachments/assets/14174ebe-b522-4e27-835d-f2da878482fe)
 
 # Storyboard Use Case Flow
 
-![Frame 2](https://github.com/user-attachments/assets/8ea40c09-f8fe-4a93-abaa-588e44c4a837)
+![Frame 2 (1)](https://github.com/user-attachments/assets/20e6102c-ad10-47a9-b9b7-056ed6e8a317)
