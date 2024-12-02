@@ -1,7 +1,7 @@
 # Storyboard Screen Descriptions
 
-<img width="4064" alt="intro" src="https://github.com/user-attachments/assets/d2ce56b3-3c6e-46bd-b53d-7b2ceca61bb6">
+![Frame 1 (1)](https://github.com/user-attachments/assets/1b1a8b5a-a593-46da-93d0-307fe17c6e55)
 
 # Storyboard Use Case Flow
 
-<img width="7074" alt="plan" src="https://github.com/user-attachments/assets/6a11eae3-1dbf-447d-8362-a13684245788">
+![Frame 2](https://github.com/user-attachments/assets/8ea40c09-f8fe-4a93-abaa-588e44c4a837)
